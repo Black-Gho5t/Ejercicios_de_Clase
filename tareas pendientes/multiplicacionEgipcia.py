@@ -13,6 +13,27 @@ while indiceLista[-1] <= n2:
 print(indiceLista)
 print(factorLista)
 
-def search_positions(lista):
-    suma = lista.sum()
-    # if (suma - )
+def encontrar(lista, objetivo):
+    mejor = []
+
+    def buscar(i, suma, usados):
+        nonlocal mejor
+
+        if suma == objetivo and len(usados) > len(mejor):
+            mejor = usados[:]
+        if suma >= objetivo or i >= len(lista):
+            return
+
+        buscar(i + 1, suma + lista[i], usados + [i])
+        buscar(i + 1, suma, usados)
+
+    buscar(0, 0, [])
+    return mejor
+
+print(encontrar(indiceLista, n1))
+
+posiciones = encontrar(indiceLista, n1)
+RFinal = 0
+for i in posiciones:
+    RFinal += factorLista[i]
+print(RFinal)
