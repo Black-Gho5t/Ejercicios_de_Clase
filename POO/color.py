@@ -1,0 +1,16 @@
+def rojo():
+    return "\033[31m"
+def verde():
+    return "\033[32m"
+def amarillo():
+    return "\033[33m"
+def azul():
+    return "\033[34m"
+def magenta():
+    return "\033[35m"
+def cyan():
+    return "\033[36m"
+def blanco():
+    return "\033[37m"
+def reset():
+    return "\033[0m"
