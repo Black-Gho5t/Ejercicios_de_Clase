@@ -17,7 +17,7 @@ def mostrar_datos():
             ETQedad.config(text="Edad : "+ str(edad))
     except ValueError:
         ETQedad.config(text="La edad no se pudo calcular")
-        
+    
     ETQcorreo.config(text = "Correo : " + correo.get())
     
 
@@ -68,6 +68,5 @@ ETQedad = Label(ventana, text="")
 ETQedad.place(x=30,y=320)
 ETQcorreo = Label(ventana, text="")
 ETQcorreo.place(x=30,y=350)
-
 
 ventana.mainloop()
