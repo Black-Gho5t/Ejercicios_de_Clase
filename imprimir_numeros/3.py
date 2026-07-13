@@ -1,4 +1,5 @@
-import tkinter as tk
+# import tkinter as tk
+from tkinter import *
 from tkinter import messagebox
 import ctypes
 
@@ -27,7 +28,7 @@ def mostrar_numeros():
 
     for i in range(n):
         y_dinamica = y_inicial + (i * espaciado)
-        lbl = tk.Label(ventana, text=f"{i+1}", font=("Arial", 11))
+        lbl = Label(ventana, text=f"{i+1}", font=("Arial", 11))
         lbl.place(x=x_fija, y=y_dinamica)
         
         lista_etiquetas.append(lbl)
@@ -39,9 +40,9 @@ def limpiar_pantalla():
 
 def reiniciar_todo():
     limpiar_pantalla()
-    entrada_numero.delete(0, tk.END)
+    entrada_numero.delete(0, END)
 
-ventana = tk.Tk()
+ventana = Tk()
 ancho_ventana = 350
 alto_ventana = 670
 
@@ -56,19 +57,19 @@ ventana.title("Numeros")
 
 lista_etiquetas = []
 
-lbl_instruccion = tk.Label(ventana, text="Ingresar:", font=("Arial", 10, "bold"))
+lbl_instruccion = Label(ventana, text="Ingresar:", font=("Arial", 10, "bold"))
 lbl_instruccion.place(x=40, y=25)
 
 # Caja de texto para ingresar el número
-entrada_numero = tk.Entry(ventana, font=("Arial", 11), width=8, justify="center")
+entrada_numero = Entry(ventana, font=("Arial", 11), width=8, justify="center")
 entrada_numero.place(x=180, y=25)
 
 # Boton Mostrar
-btn_mostrar = tk.Button(ventana, text="Mostrar", command=mostrar_numeros, font=("Arial", 10, "bold"))
+btn_mostrar = Button(ventana, text="Mostrar", command=mostrar_numeros, font=("Arial", 10, "bold"))
 btn_mostrar.place(x=30, y=75, width=135, height=35)
 
 # Boton Reiniciar
-btn_reiniciar = tk.Button(ventana, text="Reiniciar", command=reiniciar_todo, font=("Arial", 10, "bold"))
+btn_reiniciar = Button(ventana, text="Reiniciar", command=reiniciar_todo, font=("Arial", 10, "bold"))
 btn_reiniciar.place(x=185, y=75, width=135, height=35)
 
 ventana.mainloop()
